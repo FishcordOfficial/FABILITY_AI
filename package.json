@@ -4,11 +4,14 @@
   "private": true,
   "description": "FABILITY AI chat powered by Google Gemini through Cloudflare Workers AI",
   "scripts": {
-    "dev": "npx wrangler dev",
-    "deploy": "npx wrangler deploy",
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
     "start": "node server.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
   }
 }
