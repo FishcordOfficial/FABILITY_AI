@@ -32,9 +32,10 @@ You can also connect this GitHub repository to Cloudflare Workers Builds from th
 
 ## Security
 
+- The deployed chat endpoint is publicly reachable by default. Keep the test URL private until you add authentication or rate limiting; otherwise other visitors could use your model quota.
 - The Cloudflare Workers AI binding means no API token is needed in browser code.
 - Never commit API tokens, passwords, or private environment files.
-- The chat endpoint limits request size and conversation history. Add rate limiting and abuse controls before sharing the site publicly.
+- The chat endpoint limits request size and conversation history. Add rate limiting and abuse controls before sharing the site publicly. Model usage may incur charges; check your Cloudflare account's limits and pricing.
 
 ## Project files
 
