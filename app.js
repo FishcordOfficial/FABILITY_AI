@@ -116,9 +116,9 @@ function showTyping() {
   return article;
 }
 
-function sendMessage(content) {
+async function sendMessage(content) {
   const clean = content.trim();
-  if (!clean) return;
+  if (!clean || sendButton.disabled) return;
   if (!activeConversation) createConversation();
   welcome.hidden = true;
   if (activeConversation.messages.length === 0) {
@@ -131,15 +131,27 @@ function sendMessage(content) {
   updateCounter();
   sendButton.disabled = true;
   const typing = showTyping();
-  setTimeout(() => {
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        messages: activeConversation.messages.map(({ role, content }) => ({ role, content }))
+      })
+    });
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(data.error || "The AI service is unavailable. Check the server configuration.");
+    if (!data.reply) throw new Error("The AI service returned an empty response.");
+    addMessage("assistant", data.reply);
+  } catch (error) {
+    const message = error.message || "Something went wrong while contacting FABY.";
+    addMessage("assistant", "I couldn't reach the AI service. " + message);
+  } finally {
     typing.remove();
-    const reply = makeDemoReply(clean);
-    addMessage("assistant", reply);
-    sendButton.disabled = false;
+    sendButton.disabled = !input.value.trim();
     input.focus();
-  }, 650);
+  }
 }
-
 function updateCounter() {
   charCount.textContent = `${input.value.length} / 4000`;
   sendButton.disabled = !input.value.trim();
