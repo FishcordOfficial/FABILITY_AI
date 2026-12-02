@@ -1,0 +1,12 @@
+{
+  "name": "fability-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FABILITY AI chat powered by Cloudflare Workers AI",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
