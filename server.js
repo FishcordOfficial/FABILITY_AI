@@ -73,14 +73,14 @@ const server = http.createServer(async (req, res) => {
       }).filter(item => item.parts[0].text);
 
       const upstream = await fetch(
-        `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run/${encodeURIComponent(model)}`,
+        `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run`,
         {
           method: "POST",
           headers: {
             "Authorization": `Bearer ${apiToken}`,
             "Content-Type": "application/json"
           },
-          body: JSON.stringify({ input: { contents } }),
+          body: JSON.stringify({ model, input: { contents } }),
           signal: AbortSignal.timeout(60000)
         }
       );
