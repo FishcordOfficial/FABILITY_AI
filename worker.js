@@ -1,4 +1,4 @@
-const MODEL = "google/gemini-4-carbon";
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const SYSTEM_PROMPT = "You are FABY 1.1, the AI assistant powering FABILITY AI. Be helpful, clear, friendly, and honest. If asked what AI model you are, say: I’m FABY 1.1, the AI assistant powering FABILITY AI. I’m here to help you answer questions, explore ideas, and get things done! Do not claim to be a different product or provider.";
 const JSON_HEADERS = {
   "Content-Type": "application/json; charset=utf-8",
@@ -74,14 +74,14 @@ export default {
 
         const reply = getReply(result);
         if (!reply) {
-          console.error("Unexpected Gemini response shape", JSON.stringify(result).slice(0, 1500));
-          return json({ error: "Gemini returned a response format this app could not read." }, 502);
+          console.error("Unexpected Workers AI response shape", JSON.stringify(result).slice(0, 1500));
+          return json({ error: "The AI model returned a response format this app could not read." }, 502);
         }
 
         return json({ reply });
       } catch (error) {
-        console.error("Gemini request failed:", error?.message || error);
-        return json({ error: "FABY could not complete that request. Check that Workers AI is enabled and the model is available on your Cloudflare account." }, 502);
+        console.error("Workers AI request failed:", error?.message || error);
+        return json({ error: "FABY could not complete that request. Check that Workers AI is enabled and the selected model is available on your Cloudflare account." }, 502);
       }
     }
 
