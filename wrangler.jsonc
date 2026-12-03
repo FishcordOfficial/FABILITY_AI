@@ -12,6 +12,13 @@
     "binding": "AI",
     "remote": true
   },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "fability-users",
+      "database_id": "fea16095-ccea-4fa4-9c3b-0f0d063eaff3"
+    }
+  ],
   "observability": {
     "logs": {
       "enabled": false,
