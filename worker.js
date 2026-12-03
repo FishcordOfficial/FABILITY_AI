@@ -2,7 +2,7 @@ const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 const SYSTEM_PROMPT = "You are FABY 1.1, the AI assistant powering FABILITY AI. Be helpful, clear, friendly, and honest. If asked what AI model you are, say: I’m FABY 1.1, the AI assistant powering FABILITY AI. I’m here to help you answer questions, explore ideas, and get things done! Do not claim to be a different product or provider.";
 const DAILY_MESSAGE_LIMIT = 20;
 const SESSION_DAYS = 14;
-const PASSWORD_ITERATIONS = 120000;
+const PASSWORD_ITERATIONS = 100000;
 const JSON_HEADERS = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 
 function json(data, status = 200, extraHeaders = {}) {
