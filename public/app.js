@@ -54,6 +54,66 @@ function openConversation(id) {
   closeMobileMenu();
 }
 
+// Render fenced code blocks and inline code safely using DOM text nodes (never HTML injection).
+function renderAssistantContent(container, content) {
+  const source = String(content ?? "");
+  const fence = /```([\w#+.-]*)[^\n]*\n([\s\S]*?)```/g;
+  let cursor = 0;
+  let match;
+  const appendText = (value) => {
+    if (!value) return;
+    const chunks = value.split(/`([^\`]+)`/g);
+    chunks.forEach((chunk, index) => {
+      if (!chunk) return;
+      if (index % 2) {
+        const code = document.createElement("code");
+        code.className = "inline-code";
+        code.textContent = chunk;
+        container.append(code);
+      } else {
+        const paragraph = document.createElement("span");
+        paragraph.className = "message-prose";
+        paragraph.textContent = chunk;
+        container.append(paragraph);
+      }
+    });
+  };
+
+  while ((match = fence.exec(source)) !== null) {
+    appendText(source.slice(cursor, match.index));
+    const language = match[1] || "code";
+    const panel = document.createElement("section");
+    panel.className = "code-block";
+    const header = document.createElement("div");
+    header.className = "code-block-header";
+    const lang = document.createElement("span");
+    lang.textContent = language;
+    const copy = document.createElement("button");
+    copy.type = "button";
+    copy.className = "code-copy";
+    copy.textContent = "Copy code";
+    copy.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(match[2]);
+        copy.textContent = "Copied!";
+        setTimeout(() => { copy.textContent = "Copy code"; }, 1600);
+      } catch {
+        copy.textContent = "Copy unavailable";
+        setTimeout(() => { copy.textContent = "Copy code"; }, 1600);
+      }
+    });
+    header.append(lang, copy);
+    const pre = document.createElement("pre");
+    const code = document.createElement("code");
+    code.textContent = match[2].replace(/\n$/, "");
+    pre.append(code);
+    panel.append(header, pre);
+    container.append(panel);
+    cursor = fence.lastIndex;
+  }
+  appendText(source.slice(cursor));
+}
+
 function addMessage(role, content, save = true) {
   const article = document.createElement("article");
   article.className = `message ${role}`;
@@ -67,10 +127,10 @@ function addMessage(role, content, save = true) {
     label.className = "message-label";
     label.textContent = "FABY 1.1";
     body.append(label);
+    renderAssistantContent(body, content);
+  } else {
+    body.textContent = content;
   }
-  const text = document.createElement("div");
-  text.textContent = content;
-  body.append(text);
   article.append(avatar, body);
   messages.append(article);
   messages.scrollTop = messages.scrollHeight;
