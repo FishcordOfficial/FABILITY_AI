@@ -82,6 +82,7 @@ function renderAssistantContent(container, content) {
   while ((match = fence.exec(source)) !== null) {
     appendText(source.slice(cursor, match.index));
     const language = match[1] || "code";
+    const codeText = match[2];
     const panel = document.createElement("section");
     panel.className = "code-block";
     const header = document.createElement("div");
@@ -94,7 +95,7 @@ function renderAssistantContent(container, content) {
     copy.textContent = "Copy code";
     copy.addEventListener("click", async () => {
       try {
-        await navigator.clipboard.writeText(match[2]);
+        await navigator.clipboard.writeText(codeText);
         copy.textContent = "Copied!";
         setTimeout(() => { copy.textContent = "Copy code"; }, 1600);
       } catch {
