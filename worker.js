@@ -67,6 +67,7 @@ async function createSession(userId, env) {
   return token;
 }
 async function authThrottle(request, env, route) {
+  await env.DB.prepare("DELETE FROM auth_attempts WHERE expires_at <= ?").bind(new Date().toISOString()).run();
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   const bucket = await sha256(ip + ":" + route + ":" + Math.floor(Date.now() / 900000));
   const row = await env.DB.prepare(
